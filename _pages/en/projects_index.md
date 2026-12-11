@@ -113,6 +113,20 @@ toc: false
     </a>
   </div>
 
+  <!-- NORA SDG Master's Thesis -->
+  <div class="project-card">
+    <a href="{{ '/projects/nora_sdg/' | relative_url }}">
+      <div class="project-image">
+        <img src="/assets/projects/NORA_sdg_pipeline/real_workcell.jpg" alt="Bridging the Data Gap">
+        <div class="project-overlay"></div>
+      </div>
+      <div class="project-content">
+        <h2 class="project-title">Bridging the Data Gap: Demonstration-Based Synthetic Data Generation for Machine-Learning-Driven Human-Robot Interaction</h2>
+        <p class="project-excerpt">A pipeline that generates the training data for a hand-following Vision-Language-Action policy in simulation, from a single motion capture recording of the task.</p>
+      </div>
+    </a>
+  </div>
+
   <!-- Add more projects here following the same pattern -->
   <!-- Example placeholder for future projects:
   <div class="project-card">
