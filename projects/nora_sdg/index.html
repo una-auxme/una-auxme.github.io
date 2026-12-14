@@ -1,0 +1,462 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Bridging the Data Gap: Demonstration-Based Synthetic Data Generation for Machine-Learning-Driven Human-Robot Interaction - AuxMe</title>
+<meta name="description" content="A pipeline that generates the training data for a hand-following Vision-Language-Action policy in simulation, from a single motion capture recording of the task.">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AuxMe">
+<meta property="og:title" content="Bridging the Data Gap: Demonstration-Based Synthetic Data Generation for Machine-Learning-Driven Human-Robot Interaction">
+<meta property="og:url" content="https://una-auxme.github.io/projects/nora_sdg/">
+
+
+  <meta property="og:description" content="A pipeline that generates the training data for a hand-following Vision-Language-Action policy in simulation, from a single motion capture recording of the task.">
+
+
+
+  <meta property="og:image" content="https://una-auxme.github.io/assets/projects/NORA_sdg_pipeline/real_workcell.jpg">
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://una-auxme.github.io/projects/nora_sdg/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+<!-- https://t.co/dKP3o1e -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="shortcut icon" type="image/png" href="/assets/logo/logo.png">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    <nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/"><img src="/assets/logo/logo.png" alt="Lehrstuhl für Mechatronik"></a>
+        
+        <a class="site-title" href="/">
+          Lehrstuhl für Mechatronik
+          
+        </a><a class="btn btn--primary" href="/en/projects/">Projekte</a>
+        
+          <a class="btn btn--primary" href="/">Abschluss- & Forschungsarbeiten</a>
+        
+            
+            <a class="btn btn--primary masthead__robocup-btn" href="/robocup/">RoboCup@Home</a>
+          
+        
+        <ul class="visible-links"></ul>
+        <div class="lang-switcher">
+          
+    
+    
+
+    
+        
+            <a href="/en">English</a>
+        
+    
+
+        </div>        
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+  
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style="background-color: #000; background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/assets/projects/NORA_sdg_pipeline/real_workcell.jpg');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          Bridging the Data Gap: Demonstration-Based Synthetic Data Generation for Machine-Learning-Driven Human-Robot Interaction
+
+        
+      </h1>
+      
+        <p class="page__lead">A pipeline that generates the training data for a hand-following Vision-Language-Action policy in simulation, from a single motion capture recording of the task.
+</p>
+      
+      
+
+
+      
+        <p>
+        
+          <a href="https://youtu.be/FiXL0fONXEQ" class="btn btn--light-outline btn--large">🎥 Video</a>
+        
+        </p>
+      
+    </div>
+  
+  
+    <span class="page__hero-caption">Photo credit: Noah Böckmann
+</span>
+  
+</div>
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Bridging the Data Gap: Demonstration-Based Synthetic Data Generation for Machine-Learning-Driven Human-Robot Interaction">
+    <meta itemprop="description" content="A pipeline that generates the training data for a hand-following Vision-Language-Action policy in simulation, from a single motion capture recording of the task.">
+    
+    
+
+    <div class="page__inner-wrap">
+      
+
+      <section class="page__content" itemprop="text">
+        
+        <style>
+.project-meta {
+    text-align: center;
+    margin: 2em 0;
+    padding: 1.5em;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+}
+
+.authors {
+    margin: 1em 0;
+    font-size: 1.1em;
+}
+
+.authors a {
+    margin: 0 0.5em;
+}
+
+.authors .role {
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    margin: 2em 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.figure-caption {
+    text-align: center;
+    font-style: italic;
+    margin-top: 1em;
+    opacity: 0.8;
+}
+
+.bibtex-box {
+    background: rgba(255,255,255,0.05);
+    border-left: 4px solid #667eea;
+    padding: 1.5em;
+    margin: 1.5em 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    overflow-x: auto;
+    border-radius: 4px;
+}
+
+/* Row of figures with equal height: each flex-grow is the image's aspect ratio. */
+.figure-row {
+    display: flex;
+    gap: 1em;
+    margin: 2em 0 0.5em;
+    align-items: flex-start;
+}
+
+.figure-row figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.figure-row img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.figure-row figcaption {
+    font-family: inherit;
+    text-align: center;
+    font-size: 0.75em;
+    opacity: 0.8;
+    margin-top: 0.4em;
+}
+
+@media (max-width: 768px) {
+    .figure-row {
+        flex-direction: column;
+    }
+}
+</style>
+
+<div class="project-meta">
+  <div class="authors">
+    <a href="https://www.noahb.de/">Noah Böckmann</a> <span class="role">(Author)</span>
+    <a href="https://scholar.google.de/citations?user=oQEw8bsAAAAJ&amp;hl=de">Nils Mandischer</a> <span class="role">(Supervisor)</span>
+  </div>
+
+  <div class="affiliations">
+    <a href="https://www.uni-augsburg.de/de/fakultaet/fai/informatik/prof/imech/">University of Augsburg, Chair of Mechatronics</a>
+  </div>
+
+  <div style="margin-top: 1em;">
+    <strong>Master's Thesis 2026</strong>
+  </div>
+</div>
+
+<h2 id="video">Video</h2>
+
+<div class="video-container">
+  <iframe src="https://www.youtube.com/embed/FiXL0fONXEQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="">
+  </iframe>
+</div>
+
+<p><strong>Key Insight:</strong> The training data for a robot that follows the worker’s hand can be generated in simulation from a single recording of the task, and a policy trained only on these data transfers to the real UR10e.</p>
+
+<h2 id="method-overview">Method Overview</h2>
+
+<div class="figure-row">
+  <figure style="flex: 1.282;">
+    <img src="/assets/projects/NORA_sdg_pipeline/folding_cropped.jpg" alt="Motion capture recording of the box-folding task" />
+    <figcaption>(a) Recording: motion capture of the folding hand and the box</figcaption>
+  </figure>
+  <figure style="flex: 1.831;">
+    <img src="/assets/projects/NORA_sdg_pipeline/randomized_cameras.jpg" alt="Rendered camera views under domain randomization" />
+    <figcaption>(b) Generation: rendered camera views under domain randomization</figcaption>
+  </figure>
+  <figure style="flex: 1.461;">
+    <img src="/assets/projects/NORA_sdg_pipeline/real_follow_2.jpg" alt="UR10e following the worker's hand" />
+    <figcaption>(c) Real robot: the policy follows the hand on the UR10e</figcaption>
+  </figure>
+</div>
+<p class="figure-caption"><strong>Figure 1:</strong> From a single recording (a), the pipeline generates randomized training episodes in simulation (b). A SmolVLA policy trained only on these data follows the hand on the real UR10e (c).</p>
+
+<h3 id="pipeline">Pipeline</h3>
+
+<ul>
+  <li><strong>Task extraction:</strong> From a single motion capture recording, the pipeline extracts the six process steps of the one-handed box-folding task and, for each step, the pose of the workpiece relative to the folding hand.</li>
+  <li><strong>Motion synthesis:</strong> The motion of the hand is synthesized, and the robot trajectory follows from it.</li>
+  <li><strong>Expert labels:</strong> Each frame carries an expert target, the pose the robot should have. In states away from the hand, which real demonstrations seldom contain, the expert target labels the way back.</li>
+  <li><strong>Rendering:</strong> A simulation renders the trajectories under domain randomization.</li>
+</ul>
+
+<h2 id="results">Results</h2>
+
+<ul>
+  <li><strong>Data generation:</strong> 3997 episodes with 20.9 h of robot data, generated in 22.6 h on one GPU, reproducibly and without manual intervention. The throughput grows linearly with the number of GPUs.</li>
+  <li><strong>Sim-to-real transfer:</strong> A SmolVLA policy trained only on synthetic data transfers to the real UR10e. In a qualitative test, it follows the hand and approaches it again after the hand has moved away.</li>
+  <li><strong>Closed-loop evaluation in simulation:</strong> The policy follows the hand in position and holds still on command. Actions relative to the measured flange pose bring the largest gain.</li>
+  <li><strong>Limitations:</strong> The policy diverges in a quarter of the evaluation episodes, does not rotate the workpiece with the hand, and stops correcting within about 20 mm of its target. A quantitative evaluation on the real robot and the training of larger models are the next steps.</li>
+</ul>
+
+<h2 id="citation">Citation</h2>
+
+<div class="bibtex-box">
+<pre>
+@mastersthesis{boeckmann2026bridging,
+      title={Bridging the Data Gap: Demonstration-Based Synthetic Data Generation for Machine-Learning-Driven Human-Robot Interaction},
+      author={Noah B\"{o}ckmann},
+      school={University of Augsburg},
+      year={2026},
+}
+</pre>
+</div>
+
+<hr />
+
+<p>This website is licensed under a <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      
+      
+        
+          
+          
+            <li><a href="https://github.com/una-auxme" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          
+        
+      
+        
+          
+          
+        
+      
+        
+          
+          
+        
+      
+
+      
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+          
+      
+        <li><a href="/impressum/" rel="nofollow noopener noreferrer"><i class="fas fa-fw fa-file"></i> Impressum</a></li>
+      
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 Lehrstuhl für Mechatronik. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
